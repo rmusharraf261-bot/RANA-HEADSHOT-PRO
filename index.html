@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RANA HEADSHOT PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b12;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ background:linear-gradient(135deg,#ff4500,#a90000);
+ padding:25px 10px;
+}
+h1{font-size:27px;margin:5px}
+header p{margin:8px}
+.container{padding:18px}
+.card{
+ background:#171e2c;border:1px solid #303d50;
+ border-radius:15px;padding:18px;
+ margin:15px 0;
+}
+h2{color:#ff5722}
+button{
+ background:#ff4500;color:white;border:0;
+ padding:13px 20px;border-radius:9px;
+ font-size:16px;margin:5px;width:90%;
+}
+.result{color:#00e69a;font-size:18px}
+footer{padding:20px;color:#999}
+</style>
+</head>
+<body>
+<header>
+<h1>🔥 RANA HEADSHOT PRO 🔥</h1>
+<p>FREE FIRE MAX TRAINING ZONE</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>🎯 HEADSHOT TRAINING</h2>
+<p>अपनी Aim और Accuracy बेहतर करने की प्रैक्टिस करो।</p>
+<button onclick="show('रोज 10 मिनट Aim Practice करो!')">
+START TRAINING
+</button>
+</div>
+
+<div class="card">
+<h2>🔫 WEAPON TRAINING</h2>
+<button onclick="show('MP40: Close Range Aim Practice')">MP40</button>
+<button onclick="show('M1887: Shot Timing Practice')">M1887</button>
+<button onclick="show('Desert Eagle: Tap Timing Practice')">DESERT EAGLE</button>
+</div>
+
+<div class="card">
+<h2>📱 SENSITIVITY GUIDE</h2>
+<p>General: 190</p>
+<p>Red Dot: 185</p>
+<p>2X Scope: 180</p>
+<p>4X Scope: 170</p>
+<p>Sniper Scope: 100</p>
+<p>Free Look: 150</p>
+<p>ये शुरुआती सुझाव हैं। अपने गेम में टेस्ट करके बदलें।</p>
+</div>
+
+<div class="card">
+<h2>🏆 DAILY PRACTICE</h2>
+<button onclick="show('Training Day 1 Complete!')">
+COMPLETE PRACTICE
+</button>
+</div>
+
+<div class="card">
+<h2>⚡ RANA PRO STATUS</h2>
+<p id="output" class="result">WELCOME RANA GAMING</p>
+</div>
+</div>
+
+<footer>RANA HEADSHOT PRO © 2026</footer>
+
+<script>
+function show(message){
+ document.getElementById("output").innerText=message;
+}
+</script>
+</body>
+</html>
