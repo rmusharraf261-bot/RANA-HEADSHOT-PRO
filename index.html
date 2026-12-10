@@ -86,5 +86,142 @@ function show(message){
  document.getElementById("output").innerText=message;
 }
 </script>
+
+<style>
+#aim-zone {
+  display:none;
+  background:#080b12;
+  padding:15px;
+  border:2px solid #ff4500;
+  border-radius:12px;
+  margin:15px 0;
+}
+#aim-zone h2 {color:#ff5722}
+#aim-area {
+  height:350px;
+  position:relative;
+  background:#171e2c;
+  border:2px solid #39445a;
+  border-radius:12px;
+  overflow:hidden;
+  touch-action:manipulation;
+}
+.aim-target {
+  position:absolute;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#ff4500;
+  border:4px solid white;
+  box-shadow:0 0 15px #ff4500;
+}
+#aim-zone button {
+  background:#ff4500;
+  color:white;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  margin:6px;
+}
+</style>
+
+<div id="aim-zone">
+  <h2 id="aim-title">🎯 AIM TRAINING</h2>
+  <p>Score: <span id="aim-score">0</span></p>
+  <p>Time: <span id="aim-time">30</span> Seconds</p>
+  <div id="aim-area"></div>
+  <h3 id="aim-result">Ready?</h3>
+  <button onclick="startAim()">START PRACTICE</button>
+  <button onclick="stopAim()">STOP</button>
+  <button onclick="closeAim()">CLOSE</button>
+</div>
+
+<script>
+let aimScore = 0;
+let aimTime = 30;
+let aimTimer = null;
+let aimRunning = false;
+
+function openAim(name) {
+  stopAim();
+  document.getElementById("aim-zone").style.display="block";
+  document.getElementById("aim-title").innerText =
+    "🎯 " + name + " TRAINING";
+  document.getElementById("aim-result").innerText =
+    "START दबाकर अभ्यास शुरू करें";
+  document.getElementById("aim-zone").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function createTarget() {
+  if(!aimRunning) return;
+
+  const area = document.getElementById("aim-area");
+  area.innerHTML = "";
+
+  const target = document.createElement("button");
+  target.className = "aim-target";
+  target.style.left =
+    Math.random() * (area.clientWidth - 55) + "px";
+  target.style.top =
+    Math.random() * (area.clientHeight - 55) + "px";
+
+  target.onclick = function() {
+    if(!aimRunning) return;
+    aimScore++;
+    document.getElementById("aim-score").innerText=aimScore;
+    createTarget();
+  };
+
+  area.appendChild(target);
+}
+
+function startAim() {
+  stopAim();
+  aimScore=0;
+  aimTime=30;
+  aimRunning=true;
+
+  document.getElementById("aim-score").innerText=0;
+  document.getElementById("aim-time").innerText=30;
+  document.getElementById("aim-result").innerText="PRACTICE STARTED!";
+  
+  createTarget();
+
+  aimTimer=setInterval(function() {
+    aimTime--;
+    document.getElementById("aim-time").innerText=aimTime;
+
+    if(aimTime<=0) {
+      stopAim();
+      document.getElementById("aim-area").innerHTML="";
+      document.getElementById("aim-result").innerText=
+        "🏆 Practice Complete! Score: "+aimScore;
+    }
+  },1000);
+}
+
+function stopAim() {
+  aimRunning=false;
+  clearInterval(aimTimer);
+  document.getElementById("aim-area").innerHTML="";
+}
+
+function closeAim() {
+  stopAim();
+  document.getElementById("aim-zone").style.display="none";
+}
+
+document.querySelectorAll("button").forEach(function(btn) {
+  const name=btn.innerText.trim().toUpperCase();
+  if(["MP40","M1887","DESERT EAGLE"].includes(name)) {
+    btn.removeAttribute("onclick");
+    btn.addEventListener("click",function() {
+      openAim(name);
+    });
+  }
+});
+</script>
 </body>
 </html>
